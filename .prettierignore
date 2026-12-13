@@ -1,0 +1,6 @@
+dist/
+public/
+tools/.cache/
+package-lock.json
+CREDITS.csv
+tools/character/character.json

@@ -1,369 +1,93 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b2130" />
+    <!--app:meta-->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preload" href="assets/fonts/neodgm.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="view-landing">
+    <a class="skip-link" href="#resume">텍스트 이력서로 바로가기</a>
 
-<head>
-   <meta charset="UTF-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Tae Hyeon Portfolio</title>
-   <link rel='stylesheet' href='style.css'>
-</head>
-
-<body>
-   <!-- 마우스 포인터 -->
-   <div class="mouse-circle"></div>
-   <div class="mouse-dot"></div>
-   <!-- 마우스 포인터 종료 -->
-
-   <!-- 페이지 컨테이너 -->
-   <div class='container'>
-
-      <!-- 페이지 BG -->
-      <div class='page-bg'>
+    <!-- the live village: landing background (camera tour) and the game itself -->
+    <div id="game" class="game" data-js-only>
+      <div class="game__poster" aria-hidden="true"></div>
+      <div
+        id="game-canvas"
+        class="game__canvas"
+        tabindex="0"
+        role="application"
+        aria-label="포트폴리오 마을. 방향키로 걷고, 표지판이나 문 가까이 가면 내용이 열립니다. 위 메뉴로 각 장소에 바로 갈 수 있습니다."
+      ></div>
+      <div class="hud">
+        <nav class="hud-menu" aria-label="바로 가기"></nav>
+        <button type="button" class="hud-minimap" aria-label="지도 열기 (M)">
+          <img src="assets/village-overview.webp" alt="" width="240" height="216" />
+          <span class="hud-minimap__marks"></span>
+        </button>
+        <div class="hud-tools">
+          <button type="button" class="hud-tools__btn" data-tool="fullscreen" aria-pressed="false" aria-label="전체화면">⛶</button>
+          <button type="button" class="hud-tools__btn" data-tool="map">지도 <kbd>M</kbd></button>
+          <button type="button" class="hud-tools__btn" data-tool="site">만든 방법</button>
+          <a class="hud-tools__btn" href="#resume" data-tool="resume">텍스트 이력서</a>
+        </div>
+        <button type="button" class="hud-reopen" hidden>다시 보기 <kbd>Space</kbd></button>
+        <div class="hud-keys is-faded" aria-hidden="true">
+          <div class="hud-keys__caps">
+            <span class="cap cap--up">↑</span><span class="cap cap--left">←</span><span class="cap cap--down">↓</span
+            ><span class="cap cap--right">→</span>
+          </div>
+          <p class="hud-keys__text hud-keys__text--keys">방향키로 걸어 보세요</p>
+          <p class="hud-keys__text hud-keys__text--touch">가고 싶은 곳을 탭하세요</p>
+        </div>
       </div>
-      <!-- 페이지 BG 종료 -->
+    </div>
 
-      <!-- Progress Bar -->
-      <a href="" class="progress-bar center sticky">
-         <div class="half-circle"></div>
-         <div class="half-circle"></div>
-         <div class="half-circle-top"></div>
-         <div class="progress-bar-circle center">&#8595;</div>
-      </a>ㄴ
-      <!-- End of Progress Bar -->
+    <!--app:landing-->
+    <!--app:resume-->
 
-      <!-- Navigation -->
-      <!-- Menu Icon -->
-      <div class='menu-icon center sticky'>
-         <div class='menu-icon-line'></div>
-         <div class='menu-icon-line'></div>
-         <div class='menu-icon-line'></div>
+    <dialog id="map" class="crt" aria-labelledby="map-title">
+      <button type="button" class="crt__close" data-map-close aria-label="지도 닫기">✕</button>
+      <div class="crt__tv">
+        <div class="crt__bezel">
+          <div class="crt__screen">
+            <div class="crt__map">
+              <img src="assets/village-overview.webp" alt="" />
+              <div class="crt__marks"></div>
+            </div>
+            <div class="crt__legend">
+              <h2 id="map-title">마을 지도</h2>
+              <p><span class="crt__key crt__key--info"></span>정보 <span class="crt__key crt__key--visited"></span>방문함</p>
+              <p data-map-progress></p>
+            </div>
+          </div>
+        </div>
+        <div class="crt__panel" aria-hidden="true">
+          <span class="crt__slot"></span><span class="crt__knob"></span><span class="crt__knob"></span>
+        </div>
       </div>
-      <!-- End of Menu Icon -->
+    </dialog>
 
-      <!-- Navbar -->
-      <nav class="navbar">
-         <!--? href에 id값을 입력하여, 이동할 위치를 지정할 수 있다. -->
-         <a href="#section-1" class="navbar-link pointer-enter">Home</a>
-         <a href="#section-2" class="navbar-link pointer-enter">About Me</a>
-         <a href="#section-3" class="navbar-link pointer-enter">Projects</a>
-         <a href="#section-4" class="navbar-link pointer-enter">Skills</a>
-         <a href="#section-5" class="navbar-link pointer-enter">Contact</a>
-      </nav>
-      <!-- End of Navbar -->
-      <!-- End of Navigation -->
-
-
-      <!--? 섹션 1 -->
-      <section class='section-1 center' id='section-1'>
-         <!-- 로고 -->
-         <a href="#" class='logo'>TaeHyeon's Portfolio</a>
-         <!-- 로고 종료 -->
-
-         <!-- 애니매이션 서클 -->
-         <div class='circles'>
-            <div class='circle circle-1'></div>
-            <div class='circle circle-2'></div>
-            <div class='circle circle-3'></div>
-            <div class='circle circle-4'></div>
-         </div>
-         <div class='main-circle center'>
-            <img src="images/landing/developer-4.jpeg" alt="">
-         </div>
-         <!-- 애니매이션 서클 종료 -->
-
-         <!-- 카피 문구 -->
-         <h4 class='featured-text featured-text-1'>Frontend</h4>
-         <h4 class='featured-text featured-text-2'>Developer</h4>
-         <!-- 카피 문구 -->
-
-         <!-- 메인 버튼 -->
-         <a href="#section-3" class='main-btn'>
-            <div class='main-btn-content center'>
-               <div class='main-btn-line'></div>
-               <div class='main-btn-line'></div>
-               <div class='main-btn-line'></div>
-               <span>Projects</span>
-            </div>
-         </a>
-         <!-- 메인 버튼 종료 -->
-      </section>
-      <!-- 섹션 1 종료 -->
-
-
-      <!--? 섹션 2 -->
-      <section class='section-2' id='section-2'>
-         <!-- 섹션 2 Heading -->
-         <h1 class='section-heading'>About me</h1>
-         <!-- 섹션 2 Heading 종료 -->
-
-         <!-- About Me 텍스트 -->
-         <p class="about-me-text"></p>
-         <!-- About Me 텍스트 종료 -->
-         <!-- 어바웃미 버튼 -->
-         <a href="#section-5" class='main-btn'>
-            <div class='main-btn-content center'>
-               <div class='main-btn-line'></div>
-               <div class='main-btn-line'></div>
-               <div class='main-btn-line'></div>
-               <span>Let's Talk</span>
-            </div>
-         </a>
-         <!-- 어바웃미 버튼 종료 -->
-      </section>
-      <!-- 섹션 2 종료 -->
-
-      <!--? Section 3 -->
-      <section class='section-3' id='section-3'>
-         <!-- Section 3 Heading -->
-         <div class="projects center">
-            <h1>Front-End Projects</h1>
-         </div>
-         <br />
-         <br />
-         <h1 class='section-heading-project'>Projects</h1>
-         <!-- End of Section 3 Heading -->
-         <!-- Projects -->
-         <div class="projects center">
-            <div class='project-wrapper'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-12.gif">
-               </div>
-               <h2>서울아산병원 차세대 NGLIS FE 개발</h2>
-               <p style='line-height : 2rem;'>프로젝트 기간 : 2023-03 ~ 현재
-               </p>
-               <p style='line-height : 2rem;'>NGLIS(유전자 분석 소프트웨어) 프로젝트 Front-End 개발을 했습니다. React, NextJS, TypeScript,
-                  Material UI, MUI DataGrid, Redux, React Query, D3, Ajv, MSW 기술을 사용했습니다. D3 Chart를 사용하여 복잡하고 다양한 차트
-                  구현했습니다. Redux Toolkit으로 전역상태관리 Store, Action 등을 설계했습니다. Cypress를 사용한 e2e 테스트 작성했습니다. 유전체 Sequencing
-                  페이지 구현했습니다.
-               </p>
-            </div>
-            <div class='project-wrapper'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-13.gif">
-               </div>
-               <h2>HLA 변이검출 플랫폼 FE 개발 및 UI 기획</h2>
-               <p style='line-height : 2rem;'>프로젝트 기간 : 2022-08 ~ 2023-02
-               </p>
-               <p style='line-height : 2rem;'>회사 최초의 Front-End 개발자로 기술 조사 및 구성을 했습니다. React, NextJS, TypeScript, Redux,
-                  Material UI, Cypress, MSW 기술을 사용했습니다. 조직 패널 설정 페이지부터 분석 페이지까지 전체 Component 계층 구조를 디자인했습니다. Front-End
-                  UI를 전체
-                  기획했습니다. MSW를 사용한 Mock Service를 적용했습니다. ESLint를 적용했습니다. Material UI를 사용하여 퍼블리싱을 했습니다.</p>
-            </div>
-         </div>
-
-         <div class="projects center">
-            <h1>Personal Projects</h1>
-         </div>
-         <br />
-         <br />
-         <div class="projects center">
-            <div class='project-wrapper'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-11.jpg">
-               </div>
-               <h2>코드 번들링 사이트 muncCode</h2>
-               <p style='line-height : 2rem;'>React, Typescript, Redux, ESBuild, React-resizable, Localforage 등을 사용해 만든
-                  코드 번들링 사이트입니다. ESBuild와 iframe의 옵션값을 사용하여 서버와의 통신 없이 브라우저 내에서 코드를 바로
-                  번들링 할 수 있도록 구현했습니다.(자세한 내용 블로그 참고) </p>
-               <button class='btn-github pointer-enter'
-                  onclick="window.open('https://github.com/TaeHyeon47/muncCode');">Github</button>
-               <button class='btn-livedemo pointer-enter'
-                  onclick="window.open('https://codesmoothie.tistory.com/15');">Blog</button>
-            </div>
-            <div class='project-wrapper'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-1.jpg">
-               </div>
-               <h2>화장품 쇼핑몰 muncShop</h2>
-               <p style='line-height : 2rem;'>MERN 스택으로 구현한 화장품 쇼핑몰입니다. 전역상태 관리로는 Redux-Toolkit을 사용했습니다. 타 사이트와 달리 색조
-                  화장품 중심의 쇼핑몰을 기획했습니다. 자세한 내용은 깃허브 또는 라이브 데모를 참고해주세요. 깃허브 Read에 관리자 아이디/비밀번호가 있습니다.</p>
-               <button class='btn-github pointer-enter'
-                  onclick="window.open('https://github.com/TaeHyeon47/muncShop');">Github</button>
-               <button class='btn-livedemo pointer-enter' onclick="window.open('https://muncshop.onrender.com/');">Live
-                  Demo</button>
-            </div>
-            <div class='project-wrapper'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-2.gif">
-               </div>
-               <h2>포켓몬 틀린그림 찾기 게임</h2>
-               <p style='line-height : 2rem;'>카드를 뒤집어 같은 포켓몬을 맞추는 게임입니다. 다른 그림을 선택할때마다 점수가 1점씩 낮아지며, 최대 점수는 새 게임을 시작하여도
-                  남아있습니다. 자세한 내용은 깃허브 또는 라이브 데모를 통해 확인해주세요!</p>
-               <button class='btn-github pointer-enter'
-                  onclick="window.open('https://github.com/TaeHyeon47/pokemon-game');">Github</button>
-               <button class='btn-livedemo pointer-enter'
-                  onclick="window.open('https://rad-snickerdoodle-8efa5c.netlify.app/');">Live Demo</button>
-            </div>
-         </div>
-
-         <div class="projects center">
-            <h1>서비스 기획 Projects</h1>
-         </div>
-         <br />
-         <br />
-         <div class="projects center">
-            <div class='project-wrapper2'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-4.jpg">
-               </div>
-               <h2>아모레퍼시픽몰</h2>
-               <p> 2020-06-01 ~ 2020-12-01 </p>
-               <p style=' line-height : 2rem;'> 참여했던 아모레퍼시픽 운영 프로젝트의 사이트입니다. 이탈 고객을 대상으로 시행 이벤트 쿠폰 기획을 기획했습니다. 명절 전후 택배
-                  문의 감소를 위해 아모레몰, 에뛰드몰 플랫폼 공통 업체배송 공지 기능을 기획했습니다. Grip-mini 라이브커머스 연동을 위한 BO/API 개발 협의 및 배포했습니다. 외부 DB와
-                  리뷰DB 간의 피부속성값 연동 및 한달 리뷰 등 기획했습니다.
-               </p>
-               <button class='btn-github pointer-enter'
-                  onclick="window.open('https://www.amoremall.com/kr/ko/main');">Web Site</button>
-            </div>
-            <div class='project-wrapper2'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-5.jpg">
-               </div>
-               <h2>에뛰드하우스몰</h2>
-               <p style='line-height : 2rem;'> 2020-06-01 ~ 2020-12-01
-               </p>
-               <p style='line-height : 2rem;'>참여했던 에뛰드하우스몰의 운영 프로젝트 사이트입니다. 상품상세 리뷰탭 개선 및 영상리뷰 등 기획, 리뷰 페이지 체류시간을 10% 이상
-                  증가시켰습니다. 이벤트 페이지인 핫딜 상품 코너 페이지를 기획했습니다. 30건 이상의 QA업무를 진행했습니다. </p>
-               <button class='btn-github pointer-enter' onclick="window.open('https://www.etude.com/');">Web
-                  Site</button>
-            </div>
-            <div class='project-wrapper2'>
-               <div class='project pointer-enter'>
-                  <img src="images/projects/project-6.jpg">
-               </div>
-               <h2>안전보건공단 웹/앱 운영 프로젝트 </h2>
-               <p style='line-height : 2rem;'> 2018-09-01 ~ 2019-09-01
-               </p>
-               <p style='line-height : 2rem;'>참여했던 안전보건공단 운영 프로젝트 사이트입니다. 안전보건교육 프로세스 개선 기획서 작성을 통해 고객 VOC 50% 이상
-                  감소시켰습니다. 30명 이상이 참석한 앱 사용성 테스트 보고서를 작성했습니다. 각 사업장별 주문수량 제한 기능 FO/BO 화면 기획을 했습니다. 콘텐츠 제작 신청, 공지사항, 고객의
-                  소리 등 기초적인 신규 페이지 기획서를 작성했습니다.
-               </p>
-               <button class='btn-github pointer-enter' onclick="window.open('https://360vr.kosha.or.kr/main');">Web
-                  Site</button>
-            </div>
-         </div>
-         <!-- Project Hide Button -->
-         <!-- End of Project Hide Button -->
-         <button class="project-hide-btn">&laquo;Close</button>
-         <!-- 프로젝트 버튼 -->
-         <a href="#" class='main-btn projects-btn'>
-            <div class='main-btn-content center'>
-               <div class='main-btn-line'></div>
-               <div class='main-btn-line'></div>
-               <div class='main-btn-line'></div>
-               <span>Show More</span>
-            </div>
-         </a>
-         <!-- 프로젝트 버튼 종료 -->
-      </section>
-      <!-- End of Section 3 -->
-
-      <!-- Section 4 -->
-      <section class="section-4" id='section-4'>
-         <!-- Section 4 Heading -->
-         <h1 class='section-heading'>Skills</h1>
-         <!-- End of Section 4 Heading -->
-
-         <!-- Services -->
-         <div class='services-wrapper center'>
-            <div class="service">
-               <a href="#" class="service-btn pointer-enter"><span>Frontend Skills</span></a>
-               <p class='service-text'>D3 Chart, JavaScript, TypeScript, React, Redux, Material UI, NextJS, HTML/CSS
-               </p>
-            </div>
-            <!-- <div class="service">
-               <a href="#" class="service-btn pointer-enter"><span>Backend</span></a>
-               <p class='service-text'>Java, MongoDB, Express, Json-Server, Firebase
-               </p>
-            </div> -->
-            <div class="service">
-               <a href="#" class="service-btn pointer-enter"><span>Version Control</span></a>
-               <p class='service-text'>Git, Git Hub
-               </p>
-            </div>
-            <div class="service">
-               <a href="#" class="service-btn pointer-enter"><span>Communication</span></a>
-               <p class='service-text'>Jira, Redmine, Axure, Discord
-               </p>
-            </div>
-            <div class="service">
-               <a href="#" class="service-btn pointer-enter"><span>UI/UX</span></a>
-               <p class='service-text'>User Flow, Wireframing, Axure Prototyping
-               </p>
-            </div>
-            <div class="service">
-               <a href="#" class="service-btn pointer-enter"><span>Certificate</span></a>
-               <p class='service-text'>정보처리기사, 고려대 PT경진대회 최우수상, 마케팅 공모전 우수상
-               </p>
-            </div>
-         </div>
-         <!-- End of Services -->
-      </section>
-      <!-- Een of Section 4 -->
-
-   </div>
-   <!-- 페이지 컨테이너 종료 -->
-
-
-   <!--? Section 5 -->
-   <!-- Section 5 Heading -->
-   <section class='section-5 center' id='section-5'>
-      <h1 class='section-heading'>Contact Me</h1>
-      <!-- End of Section 5 Heading -->
-
-      <!-- Form -->
-      <div class="form-wrapper">
-         <h2 class='form-heading'>Contact</h2>
-         <form action="" class='contact-form center'>
-            <input type="text" class='contact-form-input pointer-enter' placeholder='이름' id='name' autocomplete='off'>
-            <p class="message">Error Message</p>
-            <input type="text" class='contact-form-input pointer-enter' placeholder='이메일' id='email' autocomplete='off'>
-            <p class="message">Error Message</p>
-            <input type="text" class='contact-form-input pointer-enter' placeholder='제목' id='subject'
-               autocomplete='off'>
-            <p class="message">Error Message</p>
-            <textarea class='contact-form-input contact-form-textarea pointer-enter autocomplete=' off''
-               placeholder='내용' id='message'></textarea>
-            <p class="message">Error Message</p>
-            <input type="submit" class='form-submit-btn pointer-enter' value='이메일 보내기'>
-         </form>
+    <dialog id="card" class="card" aria-labelledby="card-title">
+      <div class="card__panel">
+        <header class="card__header">
+          <h2 id="card-title"></h2>
+          <form method="dialog"><button class="card__close" aria-label="닫기">✕</button></form>
+        </header>
+        <div class="card__body"></div>
       </div>
+    </dialog>
 
-      <!-- Slideshow -->
-      <div class='slideshow'>
-         <a class='slideshow-link' slideshow-link>
-            <img src="images/social-icons/slideshow-img-1.png" alt="">
-         </a>
-         <a class='slideshow-link' slideshow-link>
-            <img src="images/social-icons/slideshow-img-2.png" alt="">
-         </a>
-         <a class='slideshow-link light' slideshow-link>
-            <img src="images/social-icons/slideshow-img-3.png" alt="">
-         </a>
-         <a class='slideshow-link' slideshow-link>
-            <img src="images/social-icons/slideshow-img-4.png" alt="">
-         </a>
-         <a class='slideshow-link' slideshow-link>
-            <img src="images/social-icons/slideshow-img-5.png" alt="">
-         </a>
-      </div>
-      <!-- End of Slideshow -->
-
-   </section>
-
-   <!-- End of Form -->
-
-   <!-- End of Section 5 -->
-
-
-   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-   <script src='script.js' type="text/javascript">
-      (function () {
-         emailjs.init('6KKCgI7PUt4VgBw8A');
-      })();
-   </script>
-
-</body>
-
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

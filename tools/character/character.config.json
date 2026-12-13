@@ -1,0 +1,35 @@
+{
+  "$comment": "LPC 캐릭터 구성. 생성기에서 직접 꾸민 뒤 주소창의 # 뒷부분을 hash에 붙여넣고 `npm run assets:character [id]`를 실행하세요. player = 내 캐릭터, 나머지는 마을 주민입니다.",
+  "generatorUrl": "https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/",
+  "rows": { "walk": [8, 11], "idle": [22, 25] },
+  "characters": [
+    {
+      "id": "player",
+      "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&expression=Happy_light&hair=Idol_black&clothes=Longsleeve_2_Buttoned_white&legs=Long_Pants_navy&shoes=Revised_Shoes_black"
+    },
+    {
+      "id": "researcher",
+      "hash": "sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Bob_black&clothes=Longsleeve_2_white&legs=Long_Pants_charcoal&shoes=Revised_Shoes_black"
+    },
+    {
+      "id": "shopkeeper",
+      "hash": "sex=male&body=Body_Color_olive&head=Human_Male_olive&expression=Happy_olive&hair=Plain_dark_brown&clothes=TShirt_white&apron=Apron_maroon&legs=Long_Pants_brown&shoes=Revised_Shoes_brown"
+    },
+    {
+      "id": "mailcarrier",
+      "hash": "sex=male&body=Body_Color_amber&head=Human_Male_amber&expression=Neutral_amber&hair=Plain_black&clothes=Shortsleeve_Polo_blue&legs=Long_Pants_navy&shoes=Revised_Shoes_black"
+    },
+    {
+      "id": "walker",
+      "hash": "sex=female&body=Body_Color_light&head=Human_Female_light&expression=Happy_light&hair=Long_straight_chestnut&clothes=TShirt_rose&legs=Plain_skirt_navy&shoes=Revised_Shoes_brown"
+    },
+    {
+      "id": "student",
+      "hash": "sex=male&body=Body_Color_taupe&head=Human_Male_taupe&expression=Neutral_taupe&hair=Idol_light_brown&clothes=Longsleeve_Polo_forest&legs=Long_Pants_tan&shoes=Revised_Shoes_black"
+    },
+    {
+      "id": "elder",
+      "hash": "sex=male&body=Body_Color_light&head=Human_Male_Elderly_light&expression=Neutral_light&hair=Plain_white&clothes=Longsleeve_2_Buttoned_tan&legs=Formal_Pants_charcoal&shoes=Revised_Shoes_brown"
+    }
+  ]
+}

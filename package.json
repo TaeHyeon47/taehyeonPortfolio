@@ -1,0 +1,50 @@
+{
+  "name": "taehyeon-portfolio",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "description": "게임형 포트폴리오 v3 — Phaser + Tiled + LPC",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:game": "PREVIOUS_PORTFOLIO=off vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "assets:fetch": "node tools/fetch-assets.mjs",
+    "assets:character": "node tools/character/make-character.mjs",
+    "assets:images": "node tools/optimize-images.mjs",
+    "map:build": "node tools/map/build-village.mjs",
+    "map:preview": "node tools/map/render-preview.mjs",
+    "validate:maps": "node tools/validate-maps.mjs",
+    "credits": "node tools/build-credits.mjs",
+    "build:e2e": "vite build --mode e2e",
+    "check": "npm run typecheck && npm run lint && npm test && npm run validate:maps",
+    "assets:og": "node tools/make-og.mjs",
+    "assets:sprites": "node tools/make-sprites.mjs"
+  },
+  "dependencies": {
+    "@emailjs/browser": "5.0.3",
+    "easystarjs": "0.4.4",
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.19.2",
+    "eslint": "10.13.0",
+    "globals": "17.13.0",
+    "prettier": "3.9.10",
+    "sharp": "0.35.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.0",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

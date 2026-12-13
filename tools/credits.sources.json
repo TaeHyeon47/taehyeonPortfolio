@@ -1,0 +1,97 @@
+{
+  "$comment": "Hand-maintained credits for every third-party file shipped in public/. The character layers come from tools/character/credits.csv (generated). Run `npm run credits` after editing.",
+  "entries": [
+    {
+      "title": "[LPC Revised] Fully Configured 4-Seasons Tilesets for Tiled Map Editor (summer terrain + buildings)",
+      "files": ["public/assets/tilesets/terrain-summer.png", "public/assets/tilesets/buildings.png"],
+      "authors": "JaidynReiman (compilation, Tiled configuration); LPC Revised contributors: Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), Stephen Challener (Redshrike), Johannes Sjölund (Wulax), bluecarrot16, BenCreating, Durrani, YuriNikolai, Craftpix.net 2D Game Assets",
+      "license": "OGA-BY 3.0",
+      "licenseUrl": "https://static.opengameart.org/OGA-BY-3.0.txt",
+      "url": "https://opengameart.org/content/lpc-revised-fully-configured-4-seasons-tilesets-for-tiled-map-editor",
+      "changes": "Unmodified images. Campfire tile animation added in the generated map data."
+    },
+    {
+      "title": "LPC Revised — 15 Panel Door A, Doorframe A",
+      "files": ["public/assets/tilesets/door-15-panel-a.png", "public/assets/tilesets/doorframe-a.png"],
+      "authors": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+      "license": "OGA-BY 3.0",
+      "licenseUrl": "https://static.opengameart.org/OGA-BY-3.0.txt",
+      "url": "https://github.com/ElizaWy/LPC/tree/main/Structure/Doors",
+      "changes": "Unmodified."
+    },
+    {
+      "title": "LPC Revised — Sign Backgrounds A",
+      "files": ["public/assets/tilesets/sign-backgrounds-a.png"],
+      "authors": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+      "license": "OGA-BY 3.0",
+      "licenseUrl": "https://static.opengameart.org/OGA-BY-3.0.txt",
+      "url": "https://github.com/ElizaWy/LPC/tree/main/Structure/Signs",
+      "changes": "Unmodified."
+    },
+    {
+      "title": "Neo둥근모 (NeoDunggeunmo) 1.601",
+      "files": ["public/assets/fonts/neodgm.woff2"],
+      "authors": "Eunbin Jeong (Dalgona.), based on 둥근모꼴 by 김중태",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "assets/fonts/OFL-neodgm.txt",
+      "url": "https://neodgm.dalgona.dev/",
+      "changes": "Unmodified."
+    },
+    {
+      "title": "Pretendard 1.3.9 (loaded from jsDelivr)",
+      "files": [],
+      "authors": "Kil Hyung-jin (orioncactus)",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+      "url": "https://github.com/orioncactus/pretendard",
+      "changes": "Not redistributed."
+    },
+    {
+      "title": "Reorganised LPC rabbit (from \"Bunny Rabbit LPC style for PixelFarm\")",
+      "files": ["public/assets/sprites/rabbit.png"],
+      "authors": "Stephen Challener (Redshrike), commissioned by tebruno99; reorganised by Evert",
+      "license": "OGA-BY 3.0",
+      "licenseUrl": "https://static.opengameart.org/OGA-BY-3.0.txt",
+      "url": "https://opengameart.org/content/reorganised-lpc-rabbit",
+      "changes": "Unmodified."
+    },
+    {
+      "title": "[LPC] Rat, Cat and Dog",
+      "files": ["public/assets/sprites/cat-rat-dog.png"],
+      "authors": "Reemax",
+      "license": "CC-BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://opengameart.org/content/lpc-rat-cat-and-dog",
+      "changes": "Unmodified."
+    },
+    {
+      "title": "LPC Modern Car Additions (based on [LPC] Skorpio's SciFi Sprite Pack and [LPC] police car)",
+      "files": ["public/assets/sprites/cars.png"],
+      "authors": "Blue Moon Bear; original cars by Skorpio; police car base by Baŝto",
+      "license": "CC-BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://opengameart.org/content/lpc-modern-car-additions",
+      "changes": "Side views cut out and re-arranged into one sheet by tools/make-sprites.mjs. This derived sheet is shared under CC-BY-SA 3.0."
+    },
+    {
+      "title": "LPC Modern Streets (sidewalk, gutter, road, traffic markings)",
+      "files": [
+        "public/assets/tilesets/street-sidewalk.png",
+        "public/assets/tilesets/street-gutter.png",
+        "public/assets/tilesets/street-markings.png",
+        "public/assets/tilesets/street-road.png"
+      ],
+      "authors": "Faufilage",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://opengameart.org/content/lpc-modern-streets",
+      "changes": "Unmodified."
+    }
+  ],
+  "character": {
+    "title": "Player and villager sprite sheets composed with the Universal LPC Spritesheet Character Generator",
+    "files": ["public/assets/characters/*.png", "public/favicon.png"],
+    "generatorUrl": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+    "changes": "Layers composited by the generator; cropped to the walk and idle rows. Favicon is a crop of the same sheet."
+  }
+}

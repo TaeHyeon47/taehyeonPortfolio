@@ -110,6 +110,8 @@ test.describe('game (desktop)', () => {
 
   test('the village is alive: villagers, animals and cars move', async ({ page }) => {
     await page.goto('./');
+    // `mode` is already 'attract' before create() has run, so wait for the ready signal first.
+    await expect(page.locator('body')).toHaveClass(/is-game-ready/, { timeout: 30_000 });
     await expect.poll(() => world(page), { timeout: 30_000 }).toBe('attract');
     const counts = await page.evaluate(() => {
       const w = window.__GAME__!.scene.getScene('World')!;

@@ -26,14 +26,14 @@ export const profile: Profile = {
   nameEn: 'TAEHYEON JO',
   role: '프론트엔드 개발자',
   headline: '상태 관리는 있어야 할 자리에, 렌더링은 필요한 만큼만.',
-  intro: '4년차 프론트엔드 개발자 조태현입니다.',
+  intro: '4년 차 프론트엔드 개발자 조태현입니다.',
   careerSummary: [
-    { label: '총 경력', value: '5년 10개월' },
-    { label: '프론트엔드', value: '3년 5개월' },
+    { label: '총 경력', value: '6년' },
+    { label: '프론트엔드', value: '3년 7개월' },
     { label: '기획', value: '2년 5개월' },
   ],
-  about: ['기획자에서 개발자로, 4개 회사에서 경험을 쌓았습니다.', '경영학을 전공하고, 개발은 실무에서 익혔습니다.'],
-  email: 'hillskuti@gmail.com',
+  about: ['기획자에서 개발자로, 5개 회사에서 경험을 쌓았습니다.', '경영학을 전공하고, 개발은 실무에서 익혔습니다.'],
+  email: 'hillskuti@naver.com',
   links: [
     { label: 'GitHub', url: 'https://github.com/TaeHyeon47' },
     { label: '기술 블로그', url: 'https://codesmoothie.tistory.com/' },
@@ -47,14 +47,22 @@ export const strengths: Strength[] = [
   {
     title: '성능 개선',
     points: [
+      '초기 번들 420KB → 179KB (57% 감소) → 모바일 결제 전환율 1.32% → 1.43% (0.11%p 증가)',
       'QScore heatmap의 품질 점수 42단계를 Illumina 표준 7개 구간으로 통합 → 렌더링 1.2초 → 0.04초 (97% 단축)',
       '셀 1,400개 인라인 스타일을 공통 CSS로 통합 → HTML 응답 시간 37% 단축',
     ],
   },
   {
+    title: '사용성 개선',
+    points: [
+      'ADMIN 메뉴 관리에 트리 구조 + GNB 미리보기 UI 제안 → 사용법 파악 시간 2시간 → 3분 (97% 단축)',
+      '사용자 90%가 쓰는 핵심 기능 3개에 집중 → 사이드 프로젝트 체류시간 29초 → 2분 56초 (약 6배 증가)',
+    ],
+  },
+  {
     title: 'SEO 최적화',
     points: [
-      '사이드 프로젝트 월간 방문자 14만 명 달성 (Similarweb 기준)',
+      '사이드 프로젝트 월 방문 14만 회 달성 (Similarweb 기준)',
       'FCP 1초 이내 달성 (Lighthouse 기준)',
       '사이트 이름 구글 검색 1위 노출',
     ],
@@ -79,13 +87,62 @@ export const strengths: Strength[] = [
 /** 개발 경력 (회사별) */
 export const devCareers: Company[] = [
   {
+    name: '에스티컴',
+    role: '프론트엔드',
+    period: '2026.11 — 재직 중',
+    entries: [
+      {
+        id: 'career.adminimage',
+        org: '에스티컴 · 스케쳐스 공식몰',
+        title: '이미지 요청 최적화로 ADMIN 서버 CPU 사용률 안정화',
+        summary: '월 65만 명 이상 방문하는 스케쳐스 공식몰 운영',
+        details: [
+          '문제: 관리자 사이트에서 이미지 요청이 폭증하며 서버 CPU 사용률 급증',
+          '분석: CloudFront 캐시 확인 → 처음 요청되는 이미지가 몰린 게 원인. 썸네일에 마우스 호버 시 이미지(약 1MB)를 즉시 요청해 휠로 내리면 첫 요청이 연속 발생',
+          '실행: 이미지 요청을 호버가 아닌 클릭으로 변경 + WebP로 용량 최적화, loading="lazy" 적용 → 첫 진입 썸네일 요청 100건 → 약 7건',
+          '결과: 이미지 요청 CPU 급증 해소 (재발 0건)',
+        ],
+        tech: ['React', 'JavaScript', 'Material UI', 'Material React Table', 'React Query'],
+      },
+      {
+        id: 'career.adminmenu',
+        org: '에스티컴 · 스케쳐스 공식몰',
+        title: '메뉴 관리 UI 개선으로 ADMIN 사용법 파악 시간 97% 단축',
+        period: '2026.11 — 진행 중',
+        summary: '사용법이 복잡했던 GNB 메뉴 관리를 뎁스가 보이는 트리 구조로 개선',
+        details: [
+          '문제: ADMIN의 GNB 메뉴 관리는 사용법이 복잡해 CTO도 파악이 어려움',
+          '분석: 가이드 문서를 작성하며 분석 → 계층형 GNB와 달리 ADMIN은 뎁스 구분 불가',
+          '실행: 뎁스가 보이는 트리 구조 + GNB 미리보기 UI 제안',
+          '결과: 메뉴 관리 사용법 파악 시간 2시간 → 3분, 97% 단축 → CTO·스케쳐스 현업 승인',
+        ],
+        tech: ['Thymeleaf', 'JavaScript', 'jQuery', 'SCSS'],
+      },
+    ],
+  },
+  {
     name: '빌트온',
     role: '프론트엔드/백엔드',
     period: '2024.03 — 2025.12',
     entries: [
       {
+        id: 'career.checkout',
+        org: '빌트온 · 트렌드뷰',
+        title: '초기 번들 57% 감소로 결제 전환율 0.11%p 증가',
+        period: '2024.03 — 2025.06',
+        summary: '다나와·에누리 데이터 기반 셀러용 트렌드 분석 서비스',
+        details: [
+          '문제: PostHog 분석 → 모바일 결제 페이지 중간 이탈률 높음',
+          '분석: 저속 네트워크에서 초기 JS 번들이 커 빈 화면이 길어짐 → 번들 축소 목표',
+          '실행: Pages Router → App Router 점진적 전환 + 정적 UI를 Server Component로 분리, Dynamic import로 초기 청크 분리 + Streaming SSR · Skeleton UI 적용',
+          '결과: 초기 번들 420KB → 179KB (57% 감소), 모바일 결제 전환율 1.32% → 1.43% (0.11%p 증가)',
+        ],
+        tech: ['Next.js', 'React', 'TypeScript', 'Material UI', 'Redux Toolkit', 'Axios', 'PostHog'],
+        links: [detail('trendview')],
+      },
+      {
         id: 'career.dashboard',
-        org: '빌트온',
+        org: '빌트온 · 트렌드뷰',
         title: '이커머스 데이터 분석 대시보드 구축',
         period: '2024.03 — 2024.12',
         summary: '브랜드 MD가 자사·경쟁 상품의 데이터와 리뷰를 비교하는 분석 대시보드',
@@ -101,10 +158,10 @@ export const devCareers: Company[] = [
       },
       {
         id: 'career.salesinsight',
-        org: '빌트온',
-        title: '상품·리뷰 데이터 API 백엔드 구축',
-        period: '2025.01 — 2025.08',
-        summary: '세일즈인사이트 — 4개 회사 시스템을 잇는 이커머스 상품·리뷰·판매량 B2B 데이터 API',
+        org: '빌트온 · 플레이오토 B2B API',
+        title: '리뷰 1만 건을 9분 27초에 분석하는 AI 비동기 파이프라인 설계',
+        period: '2024.10 — 2025.12',
+        summary: '세일즈인사이트 — 판매 관리 솔루션 플레이오토의 리뷰 요약 기능을 지원하는 B2B API',
         role: '백엔드 개발 및 DB 설계 (1인)',
         details: [
           '리뷰 1만 건 AI 태깅 9분 27초 — Kafka 비동기 파이프라인으로 긍·부정 저장의 6단계 배치 흐름 설계',
@@ -195,7 +252,8 @@ export const sideProjects: Entry[] = [
     period: '2026.07 — 운영 중',
     summary: '익숙한 엑셀 화면으로 만나는 실시간 주식 정보',
     details: [
-      '월간 방문 143,895 (Similarweb 기준) · FCP 1초 이내 · 사이트 이름 구글 검색 1위',
+      '핵심 기능 3개에 집중해 체류시간 29초 → 2분 56초 (약 6배 증가)',
+      'DAU 약 700명 · FCP 1초 이내 · 사이트 이름 구글 검색 1위',
       '셀 1,400개 인라인 스타일을 공통 CSS로 통합 → HTML 응답 시간 37% 단축',
       '시세·재무·지표·뉴스를 근거로 주입하는 RAG 파이프라인으로 환각 없는 종목별 AI 분석',
       '저사양 미니PC 한 대로 하루 1,000만 건 처리 · DB 메모리 사용량 5GB → 1.5GB',
@@ -395,7 +453,7 @@ export const blog = {
 
 export const places: Place[] = [
   { id: 'plaza', name: '마을 광장', menuLabel: '소개', description: '자기소개와 마을 안내', main: 'about' },
-  { id: 'lab', name: '개발 연구소', menuLabel: '경력', description: '개발 경력 (빌트온·엔젠바이오)', main: 'career' },
+  { id: 'lab', name: '개발 연구소', menuLabel: '경력', description: '개발 경력 (에스티컴·빌트온·엔젠바이오)', main: 'career' },
   { id: 'workshop', name: '공방', menuLabel: '프로젝트', description: '사이드·개인 프로젝트', main: 'projects' },
   { id: 'market', name: '상점가', menuLabel: '기획', description: '서비스 기획 경력 (유젠·에이트원)', main: 'planning' },
   { id: 'library', name: '도서관', menuLabel: '기술', description: '기술 스택·자격·학력', main: 'skills' },
@@ -438,7 +496,11 @@ export const villagers: Villager[] = [
   {
     id: 'researcher',
     name: '연구원',
-    lines: ['QScore heatmap 렌더링을 1.2초에서 0.04초로 줄였대요!', '연구소 앞 표지판마다 빌트온과 엔젠바이오 이야기가 있어요.'],
+    lines: [
+      'QScore heatmap 렌더링을 1.2초에서 0.04초로 줄였대요!',
+      '지금은 월 65만 명 이상 방문하는 스케쳐스 공식몰을 운영 개발하고 있대요.',
+      '연구소 앞 표지판마다 빌트온과 엔젠바이오 이야기가 있어요.',
+    ],
   },
   { id: 'elder', name: '사서', lines: ['도서관에 기술 스택과 자격·학력이 정리돼 있단다.', '정보처리기사 자격증도 있다더구나.'] },
   { id: 'mailcarrier', name: '우체부', lines: ['우체국에서 바로 메일을 보낼 수 있어요!', '연락은 언제든 환영이래요.'] },
@@ -450,7 +512,7 @@ export const villagers: Villager[] = [
   {
     id: 'student',
     name: '학생',
-    lines: ['공방의 엑셀주식은 한 달에 14만 명이 방문한대요!', '위 메뉴를 누르면 순간이동할 수 있어요.'],
+    lines: ['공방의 엑셀주식은 하루에 약 700명이 쓴대요!', '위 메뉴를 누르면 순간이동할 수 있어요.'],
   },
   { id: 'walker', name: '산책하는 사람', lines: ['오늘 날씨 좋죠? 연못 쪽에 토끼가 살아요.', '자동차 조심하세요!'] },
 ];
@@ -468,7 +530,7 @@ export const emailjs: EmailJsConfig = {
 
 export const site = {
   title: `${profile.name} | ${profile.role} 포트폴리오`,
-  description: `${profile.role} ${profile.name}의 게임형 포트폴리오. 픽셀 마을을 걸으며 경력(이커머스 데이터 대시보드, 서울아산병원 N-GLIS)과 프로젝트(엑셀주식)를 둘러보세요.`,
+  description: `${profile.role} ${profile.name}의 게임형 포트폴리오. 픽셀 마을을 걸으며 경력(스케쳐스 공식몰, 이커머스 데이터 대시보드, 서울아산병원 N-GLIS)과 프로젝트(엑셀주식)를 둘러보세요.`,
   url: 'https://jotaehyeon.com/',
   ogImage: 'https://jotaehyeon.com/og-image.png',
 };

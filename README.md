@@ -3,17 +3,17 @@
 픽셀 마을을 걸어 다니며 경력과 프로젝트를 둘러보는 포트폴리오입니다.
 [peteroravec.com](https://peteroravec.com)의 2019년 버전처럼 **Phaser + Tiled + LPC(Liberated Pixel Cup) 오픈소스 그래픽**으로 만들었습니다.
 
-이전 포트폴리오(Next.js, 별도 프로젝트 `~/Downloads/taehyeon-portfolio`)와 **같은 사이트에서 주소만 나눠** 씁니다.
+페이지형 포트폴리오(Next.js, 별도 프로젝트 `~/Downloads/taehyeon-portfolio`)와 **같은 사이트에서 주소만 나눠** 씁니다. 홈은 페이지형이고, 게임은 `/game`입니다.
 
-| 주소                                                                          | 화면                        | 담당                                                 |
-| ----------------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------- |
-| `jotaehyeon.com/`                                                             | 이 게임 포트폴리오          | 이 저장소 (`npm run build` 결과물 `dist/`)           |
-| `jotaehyeon.com/v2`                                                           | 이전 포트폴리오 첫 화면     | Next.js (`next.config.ts`의 rewrite가 `/`를 보여 줌) |
-| `/resume`, `/resume/<회사>`, `/projects/…`, `/admin`, `/api/…`, `/_next/…` 등 | 이력서·프로젝트 상세·관리자 | Next.js                                              |
+| 주소                                                            | 화면                                                  | 담당                                                        |
+| --------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
+| `jotaehyeon.com/game`                                           | 이 게임 포트폴리오                                    | 이 저장소의 빌드 결과를 Next.js가 `public/game`에서 보여 줌 |
+| `jotaehyeon.com/`, `/resume`, `/projects/…`, `/admin` 등 나머지 | 페이지형 포트폴리오 · 이력서 · 프로젝트 상세 · 관리자 | Next.js (전에 쓰던 홈 주소 `/v2`도 같은 홈을 보여 줌)       |
 
+- 페이지형 홈의 "게임으로 둘러보기" 버튼이 `/game`을 엽니다.
 - 게임 카드의 "자세히 보기"는 `/projects/<slug>`, 연락처의 "웹 이력서"는 `/resume`으로 같은 사이트 안에서 열립니다.
-- 텍스트 이력서 아래쪽과 "만든 방법" 카드에서 `/v2`로 링크합니다.
-- Next.js 쪽 링크(헤더 로고, "프로젝트 목록")는 `/` 대신 `/v2`를 가리킵니다(`lib/home-path.ts`).
+- 텍스트 이력서 아래쪽과 "만든 방법" 카드에서 페이지형 홈(`/`)으로 링크합니다.
+- 게임 주소는 `src/base.ts`의 `BASE` 한 곳에서 정합니다.
 - 2024년의 vanilla HTML/CSS/JS 버전은 git 태그 `v2.0.0`에만 남아 있습니다.
 
 ## 구성 (피터 사이트와 같은 흐름)
@@ -41,19 +41,20 @@ public/assets/             빌드 결과물: 맵(TMJ), 타일셋, 캐릭터, 스
 ```bash
 nvm use              # Node 24
 npm ci
-npm run dev          # 게임 http://localhost:5173/  ·  이전 포트폴리오 http://localhost:5173/v2
-npm run dev:game     # 게임만 (이전 포트폴리오를 켜지 않음)
+npm run dev          # 페이지형 http://localhost:5173/  ·  게임 http://localhost:5173/game
+npm run dev:game     # 게임만 (페이지형 포트폴리오를 켜지 않음)
 npm run check        # 타입 체크 + ESLint + 단위 테스트 + 맵 검증
 npm run e2e          # Playwright (데스크톱 + 모바일). 처음 한 번: npx playwright install chromium
-npm run build && npm run preview   # 배포 결과물 확인 http://localhost:4173/
+npm run build && npm run preview   # 배포 결과물 확인 http://localhost:4173/game
+npm run release      # 빌드해서 페이지형 포트폴리오의 public/game 으로 복사 (배포용)
 ```
 
-- 게임 개발 서버(`vite`)를 켜면 이전 포트폴리오 폴더(`~/Downloads/taehyeon-portfolio`, 다른 곳이면 `PREVIOUS_PORTFOLIO_DIR=…`)의 `next dev`(포트 3000)도 자동으로 켜지고, Vite가 위 표의 Next.js 주소를 그쪽으로 넘깁니다(`vite.config.ts`의 `PREVIOUS_PATHS`, `src/build/previous-portfolio-plugin.ts`). 서버 구성과 같은 모양입니다.
-- 터미널의 `[v2]` 줄이 이전 포트폴리오 쪽 로그입니다. 이미 3000번 포트에 켜 둔 Next.js가 있으면 그것을 씁니다.
+- 게임 개발 서버(`vite`)를 켜면 페이지형 포트폴리오 폴더(`~/Downloads/taehyeon-portfolio`, 다른 곳이면 `PREVIOUS_PORTFOLIO_DIR=…`)의 `next dev`(포트 3000)도 자동으로 켜지고, Vite가 `/game` 외의 주소를 모두 그쪽으로 넘깁니다(`vite.config.ts`, `src/build/previous-portfolio-plugin.ts`). 서버 구성과 같은 모양입니다.
+- 터미널의 `[next]` 줄이 페이지형 포트폴리오 쪽 로그입니다. 이미 3000번 포트에 켜 둔 Next.js가 있으면 그것을 씁니다.
 
 ## 내용 고치기
 
-- **이력서 문구:** `src/content/resume.ko.ts`만 수정하면 됩니다. 지금 내용은 이전 포트폴리오(2026-12 기준)에서 옮겼고, 자동으로 동기화되지는 않습니다.
+- **이력서 문구:** `src/content/resume.ko.ts`만 수정하면 됩니다. 지금 내용은 페이지형 포트폴리오(2026-12 기준)에서 옮겼고, 자동으로 동기화되지는 않습니다.
 - **새 경력·프로젝트를 맵에 배치하기:**
   1. `interactions`에 `contentId`를 추가합니다.
   2. `tools/map/village.layout.mjs`의 `interactables`에 같은 `contentId`로 문·표지판·작업대를 추가합니다.
@@ -83,27 +84,11 @@ npm run credits            # CREDITS.csv + public/credits.html
 
 ## 배포 (jotaehyeon.com 서버)
 
-jotaehyeon.com은 집에 있는 서버(미니PC)의 Caddy가 받아 Next.js로 넘기고 있습니다. 게임을 함께 올리려면:
+게임은 페이지형 포트폴리오(Next.js)와 함께 배포됩니다. 서버의 Caddy 설정은 바꿀 필요가 없습니다.
 
-1. 이전 포트폴리오(Next.js)의 이번 변경(`/v2` rewrite, `lib/home-path.ts`)을 서버에 반영하고 다시 빌드·실행합니다.
-2. 이 저장소에서 `npm run build` 후 `dist/` 안의 파일을 서버의 한 폴더(예: `/srv/jotaehyeon-game`)에 복사합니다.
-3. Caddyfile에서 Next.js 주소만 Next.js로 보내고 나머지는 게임 파일로 서비스합니다. `reverse_proxy` 주소는 지금 Caddyfile에 있는 값을 그대로 씁니다.
-
-```caddyfile
-jotaehyeon.com {
-	encode zstd gzip
-	# 이전 포트폴리오(Next.js). vite.config.ts의 PREVIOUS_PATHS와 같은 목록
-	@previous path /v2 /v2/* /resume /resume/* /projects /projects/* /admin /admin/* /api/* /_next/* /__nextjs* /images/* /videos/* /planning/* /legacy/* /favicon.ico /icon.svg /apple-icon.png
-	handle @previous {
-		reverse_proxy localhost:3000
-	}
-	# 나머지는 게임 포트폴리오
-	handle {
-		root * /srv/jotaehyeon-game
-		file_server
-	}
-}
-```
+1. 이 저장소에서 `npm run release`를 실행합니다. 빌드한 `dist/`가 페이지형 포트폴리오의 `public/game`으로 복사됩니다(폴더가 다르면 `PREVIOUS_PORTFOLIO_DIR=…`).
+2. 페이지형 포트폴리오 저장소에서 `public/game` 변경을 커밋하고 push합니다.
+3. 서버의 페이지형 포트폴리오 폴더에서 `git pull` → `npm ci` → `npm run build` 후 Next.js를 재시작합니다.
 
 GitHub Actions(`.github/workflows/ci.yml`)는 push·PR마다 검사만 합니다.
 

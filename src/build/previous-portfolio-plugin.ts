@@ -1,5 +1,5 @@
-// Dev server only: /v2, /resume, /projects/… work locally the same way as on jotaehyeon.com.
-// When `vite` starts, the previous portfolio (Next.js, a separate project) is started too — `next dev` on its own port —
+// Dev server only: every path except /game (/, /resume, /projects/…) works locally the same way as on jotaehyeon.com.
+// When `vite` starts, the page portfolio (Next.js, a separate project) is started too — `next dev` on its own port —
 // and Vite's proxy (vite.config.ts) forwards those paths to it. Requests wait while Next.js is still starting.
 // PREVIOUS_PORTFOLIO_DIR: folder of the previous portfolio (default ~/Downloads/taehyeon-portfolio). PREVIOUS_PORTFOLIO=off: don't start it.
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -44,23 +44,23 @@ export function previousPortfolioPlugin({ port, owns }: Options): Plugin {
     apply: 'serve',
     async configureServer(server) {
       const log = server.config.logger;
-      if (process.env.PREVIOUS_PORTFOLIO === 'off') problem = 'PREVIOUS_PORTFOLIO=off 로 실행해서 이전 포트폴리오를 켜지 않았습니다.';
+      if (process.env.PREVIOUS_PORTFOLIO === 'off') problem = 'PREVIOUS_PORTFOLIO=off 로 실행해서 페이지형 포트폴리오를 켜지 않았습니다.';
       else if (!existsSync(join(dir, 'package.json')))
-        problem = `이전 포트폴리오 폴더가 없습니다: <code>${dir}</code><br>PREVIOUS_PORTFOLIO_DIR 로 폴더를 지정하세요.`;
+        problem = `페이지형 포트폴리오 폴더가 없습니다: <code>${dir}</code><br>PREVIOUS_PORTFOLIO_DIR 로 폴더를 지정하세요.`;
       else if (!existsSync(nextBin))
-        problem = `이전 포트폴리오에 패키지가 설치되지 않았습니다. <code>${dir}</code> 에서 <code>npm install</code> 을 실행하세요.`;
+        problem = `페이지형 포트폴리오에 패키지가 설치되지 않았습니다. <code>${dir}</code> 에서 <code>npm install</code> 을 실행하세요.`;
       else if (state.__previousPortfolio?.exitCode === null || (await isOpen(port))) {
         // already running (started by an earlier Vite restart, or by hand)
       } else {
-        log.info(`[v2] 이전 포트폴리오(Next.js)를 켭니다 → /v2, /resume, /projects/…`);
+        log.info(`[next] 페이지형 포트폴리오(Next.js)를 켭니다 → /, /resume, /projects/…`);
         const child = spawn(process.execPath, [nextBin, 'dev', '--port', String(port)], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
         // only errors and the ready line, so the game's own log stays readable
         const relay = (chunk: Buffer) => {
-          for (const line of chunk.toString().split('\n')) if (/error|Error|⨯|✓ Ready/.test(line)) log.info(`[v2] ${line.trim()}`);
+          for (const line of chunk.toString().split('\n')) if (/error|Error|⨯|✓ Ready/.test(line)) log.info(`[next] ${line.trim()}`);
         };
         child.stdout?.on('data', relay);
         child.stderr?.on('data', relay);
-        child.on('exit', (code) => code && log.warn(`[v2] 이전 포트폴리오(Next.js)가 종료됐습니다 (code ${code}).`));
+        child.on('exit', (code) => code && log.warn(`[next] 페이지형 포트폴리오(Next.js)가 종료됐습니다 (code ${code}).`));
         state.__previousPortfolio = child;
         const stop = () => child.exitCode === null && child.kill('SIGTERM');
         process.once('exit', stop);
@@ -76,8 +76,8 @@ export function previousPortfolioPlugin({ port, owns }: Options): Plugin {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.end(
           page(
-            '이전 포트폴리오(v2)를 열 수 없습니다',
-            `<p>${problem || `Next.js 서버(포트 ${port})가 응답하지 않습니다. 터미널의 [v2] 로그를 확인하세요.`}</p>`,
+            '페이지형 포트폴리오를 열 수 없습니다',
+            `<p>${problem || `Next.js 서버(포트 ${port})가 응답하지 않습니다. 터미널의 [next] 로그를 확인하세요.`}</p><p><a href="/game">게임형 포트폴리오 열기</a></p>`,
           ),
         );
       });

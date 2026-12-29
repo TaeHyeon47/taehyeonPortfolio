@@ -1,37 +1,21 @@
 import { defineConfig, type ProxyOptions } from 'vite';
+import { BASE } from './src/base.ts';
+import { bareBasePlugin } from './src/build/bare-base-plugin.ts';
 import { resumeHtmlPlugin } from './src/build/html-plugin.ts';
 import { previousPortfolioPlugin } from './src/build/previous-portfolio-plugin.ts';
 
-// The game is served at the root of jotaehyeon.com. The previous portfolio (Next.js) shares the domain:
-// on the server Caddy sends its paths to Next.js (README "배포"); in `vite` / `vite preview` this proxy does the same,
-// and `vite` also starts the previous portfolio's `next dev` (src/build/previous-portfolio-plugin.ts).
+// The game is served at jotaehyeon.com/game; every other path belongs to the page portfolio (Next.js).
+// In production Next.js serves the built game from its public/game folder (`npm run release`).
+// In `vite` / `vite preview` this proxy sends the other paths to Next.js, and `vite` also starts its `next dev`
+// (src/build/previous-portfolio-plugin.ts), so one address shows the whole site.
 const PREVIOUS_PORT = 3000;
-/** Paths owned by the previous portfolio (`*` = prefix). Keep in sync with the Caddyfile in README. */
-const PREVIOUS_PATHS = [
-  '/v2',
-  '/resume',
-  '/projects',
-  '/admin',
-  '/api',
-  '/_next',
-  '/__nextjs*',
-  '/images',
-  '/videos',
-  '/planning',
-  '/legacy',
-  '/favicon.ico',
-  '/icon.svg',
-  '/apple-icon.png',
-];
-const patterns = PREVIOUS_PATHS.map((p) => (p.endsWith('*') ? `^${p.slice(0, -1)}` : `^${p.replace('.', '\\.')}(?=[/?]|$)`));
-const proxy: Record<string, ProxyOptions> = Object.fromEntries(
-  patterns.map((re) => [re, { target: `http://localhost:${PREVIOUS_PORT}`, ws: re.startsWith('^/_next') }]),
-);
-const ownedByPrevious = (path: string) => patterns.some((re) => new RegExp(re).test(path));
+const NOT_GAME = `^/(?!${BASE.slice(1, -1)}(?:[/?]|$))`;
+const proxy: Record<string, ProxyOptions> = { [NOT_GAME]: { target: `http://localhost:${PREVIOUS_PORT}`, ws: true } };
+const ownedByPrevious = (path: string) => new RegExp(NOT_GAME).test(path);
 
 export default defineConfig({
-  base: '/',
-  plugins: [resumeHtmlPlugin(), previousPortfolioPlugin({ port: PREVIOUS_PORT, owns: ownedByPrevious })],
+  base: BASE,
+  plugins: [bareBasePlugin(BASE), resumeHtmlPlugin(), previousPortfolioPlugin({ port: PREVIOUS_PORT, owns: ownedByPrevious })],
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,

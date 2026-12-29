@@ -65,10 +65,10 @@ test('landing shows only PLAY over the live village; the text resume is one link
   await expect(page.getByRole('button', { name: 'PLAY' })).toBeVisible();
 });
 
-test('the text resume links to the previous portfolio at /v2 on the same site', async ({ page }) => {
+test('the text resume links to the page portfolio at the site root', async ({ page }) => {
   await page.goto('./#resume');
-  const link = page.locator('#resume .resume__footer').getByRole('link', { name: '이전 포트폴리오 (v2)' });
-  await expect(link).toHaveAttribute('href', '/v2');
+  const link = page.locator('#resume .resume__footer').getByRole('link', { name: '페이지형 포트폴리오' });
+  await expect(link).toHaveAttribute('href', '/');
   await expect(page.locator('#resume').getByRole('link', { name: 'jotaehyeon.com/resume' })).toHaveAttribute('href', '/resume');
 });
 

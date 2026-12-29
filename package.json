@@ -11,6 +11,7 @@
     "dev": "vite",
     "dev:game": "PREVIOUS_PORTFOLIO=off vite",
     "build": "tsc && vite build",
+    "release": "npm run build && node tools/release-to-next.mjs",
     "preview": "vite preview",
     "typecheck": "tsc",
     "lint": "eslint .",

@@ -1,13 +1,14 @@
 // HTML renderers shared by the build (static text resume, SEO) and the runtime cards.
 // Pure string functions — no DOM access — so they also run inside the Vite plugin.
+import { BASE } from '../base.ts';
 import {
   allEntries,
   blog,
   certificates,
   devCareers,
   educations,
+  pageHome,
   planningCareers,
-  previousHome,
   profile,
   sideProjects,
   site,
@@ -17,8 +18,9 @@ import {
 } from '../content/resume.ko.ts';
 import type { CardId, Company, Entry } from '../content/types.ts';
 
-/** The previous portfolio (Next.js) lives on the same site at /v2 (see README: Caddy / dev proxy). */
-const PREVIOUS_LINK = `<a href="${previousHome}">이전 포트폴리오 (v2)</a>`;
+/** The page portfolio (Next.js) is the home of the same site; the game is at /game. */
+const PAGE_LINK = `<a href="${pageHome}">페이지형 포트폴리오</a>`;
+const CREDITS_URL = `${BASE}credits.html`;
 /** Link text: same-site paths are shown with the domain, e.g. jotaehyeon.com/resume */
 const linkText = (url: string) => (url.startsWith('/') ? `jotaehyeon.com${url}` : url.replace(/^https?:\/\//, '').replace(/\/$/, ''));
 
@@ -31,7 +33,7 @@ const ext = (url: string, label: string, cls = '') =>
 export function renderEntry(e: Entry, { heading = 'h3', withOrg = true } = {}): string {
   const meta = [withOrg ? e.org : undefined, e.period].filter(Boolean).join(' · ');
   return `<article class="entry" id="${esc(e.id)}">
-  ${e.image ? `<img class="entry__img" src="${esc(e.image.src)}" alt="${esc(e.image.alt)}" loading="lazy" decoding="async" width="640" height="400">` : ''}
+  ${e.image ? `<img class="entry__img" src="${esc(BASE + e.image.src)}" alt="${esc(e.image.alt)}" loading="lazy" decoding="async" width="640" height="400">` : ''}
   <div class="entry__body">
     <${heading} class="entry__title">${esc(e.title)}</${heading}>
     ${meta ? `<p class="entry__period">${esc(meta)}</p>` : ''}
@@ -127,7 +129,7 @@ export function renderCard(id: CardId): RenderedCard | undefined {
       return {
         title: '만든 방법 (Under the Hood)',
         html: `<div class="site-notes">
-<p>이 포트폴리오는 <a href="https://peteroravec.com" target="_blank" rel="noopener noreferrer">peteroravec.com</a>에서 영감을 받아 처음부터 다시 만든 게임형 포트폴리오입니다. 프로젝트별 자세한 설명은 ${PREVIOUS_LINK}에 있습니다.</p>
+<p>이 포트폴리오는 <a href="https://peteroravec.com" target="_blank" rel="noopener noreferrer">peteroravec.com</a>에서 영감을 받아 처음부터 다시 만든 게임형 포트폴리오입니다. 프로젝트별 자세한 설명은 ${PAGE_LINK}에 있습니다.</p>
 <h3>엔진 · 빌드</h3>
 <ul>
   <li><strong>Phaser 4.2.1</strong> + TypeScript + Vite 8. 게임 코드는 PLAY 직전에 따로 내려받아 첫 화면을 가볍게 유지합니다.</li>
@@ -142,16 +144,16 @@ export function renderCard(id: CardId): RenderedCard | undefined {
 <h3>콘텐츠 · 품질</h3>
 <ul>
   <li>이력서 내용은 파일 하나(<code>resume.ko.ts</code>)에서 게임 카드·텍스트 이력서·SEO 메타 태그로 함께 렌더링됩니다.</li>
-  <li>Vitest 단위 테스트(모든 장소에 걸어서 닿을 수 있는지 포함)와 Playwright E2E(데스크톱·모바일), GitHub Actions로 검사합니다. 이전 포트폴리오(Next.js)와 같은 서버에서 Caddy가 주소별로 나눠 서비스합니다.</li>
+  <li>Vitest 단위 테스트(모든 장소에 걸어서 닿을 수 있는지 포함)와 Playwright E2E(데스크톱·모바일), GitHub Actions로 검사합니다. 페이지형 포트폴리오(Next.js)와 같은 사이트의 <code>/game</code>에서 서비스합니다.</li>
 </ul>
-<p><a href="https://github.com/TaeHyeon47/taehyeonPortfolio" target="_blank" rel="noopener noreferrer">소스 코드</a> · <a href="credits.html">크레딧 (LPC 아트 · 폰트)</a> · ${PREVIOUS_LINK}</p>
+<p><a href="https://github.com/TaeHyeon47/taehyeonPortfolio" target="_blank" rel="noopener noreferrer">소스 코드</a> · <a href="${CREDITS_URL}">크레딧 (LPC 아트 · 폰트)</a> · ${PAGE_LINK}</p>
 </div>`,
       };
     case 'credits':
       return {
         title: '크레딧',
         html: `<p>이 마을의 그래픽은 <strong>Liberated Pixel Cup(LPC)</strong> 오픈소스 아트(CC-BY / OGA-BY 등)로 만들었고, 글꼴은 Neo둥근모(OFL)와 Pretendard(OFL)를 사용했습니다.</p>
-<p>작가와 라이선스 전체 목록: <a href="credits.html">크레딧 페이지</a></p>`,
+<p>작가와 라이선스 전체 목록: <a href="${CREDITS_URL}">크레딧 페이지</a></p>`,
       };
     default: {
       const entry = allEntries.find((e) => `entry:${e.id}` === id);
@@ -204,7 +206,7 @@ export function renderResumeHtml(): string {
     ${renderSkills()}
   </section>
   <footer class="resume__footer">
-    <p><a href="credits.html">크레딧 (LPC 아트 · 폰트)</a> · <a href="https://github.com/TaeHyeon47/taehyeonPortfolio" target="_blank" rel="noopener noreferrer">소스 코드</a> · ${PREVIOUS_LINK}</p>
+    <p><a href="${CREDITS_URL}">크레딧 (LPC 아트 · 폰트)</a> · <a href="https://github.com/TaeHyeon47/taehyeonPortfolio" target="_blank" rel="noopener noreferrer">소스 코드</a> · ${PAGE_LINK}</p>
   </footer>
 </main>`;
 }
@@ -217,7 +219,7 @@ export function renderMetaHtml(): string {
     alternateName: profile.nameEn,
     jobTitle: profile.role,
     email: `mailto:${profile.email}`,
-    url: site.url,
+    url: new URL(pageHome, site.url).href,
     sameAs: profile.links.map((l) => new URL(l.url, site.url).href),
     knowsAbout: skills.flatMap((g) => g.items),
   };

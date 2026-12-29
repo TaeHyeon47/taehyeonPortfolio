@@ -16,9 +16,9 @@ import type {
   Villager,
 } from './types.ts';
 
-// 이전 포트폴리오(Next.js)는 같은 사이트(jotaehyeon.com)의 /v2 에 있고, 이력서(/resume)와 프로젝트 상세(/projects/…)도 그쪽 페이지입니다.
-/** 이전 포트폴리오 홈 */
-export const previousHome = '/v2';
+// 페이지형 포트폴리오(Next.js)가 jotaehyeon.com 의 홈이고, 이력서(/resume)와 프로젝트 상세(/projects/…)도 그쪽 페이지입니다. 이 게임은 /game 에 있습니다.
+/** 페이지형 포트폴리오 홈 */
+export const pageHome = '/';
 const detail = (slug: string) => ({ label: '자세히 보기', url: `/projects/${slug}` });
 
 export const profile: Profile = {
@@ -531,6 +531,6 @@ export const emailjs: EmailJsConfig = {
 export const site = {
   title: `${profile.name} | ${profile.role} 포트폴리오`,
   description: `${profile.role} ${profile.name}의 게임형 포트폴리오. 픽셀 마을을 걸으며 경력(스케쳐스 공식몰, 이커머스 데이터 대시보드, 서울아산병원 N-GLIS)과 프로젝트(엑셀주식)를 둘러보세요.`,
-  url: 'https://jotaehyeon.com/',
-  ogImage: 'https://jotaehyeon.com/og-image.png',
+  url: 'https://jotaehyeon.com/game',
+  ogImage: 'https://jotaehyeon.com/game/og-image.png',
 };
